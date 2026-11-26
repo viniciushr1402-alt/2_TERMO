@@ -7,6 +7,60 @@
     <title>Cartões e NavBar</title>
 </head>
 <body class="p-3">
+
+    <nav class="navbar navbar-expand-lg bg-dark" data-bs-theme="dark">
+    <section class="container">
+        <a href="#" class="navbar-brand">Monstros SA</a>
+
+        <section class="navbar-nav">
+            <a class="nav-link active" aria-current="page" href="#">Inicio</a>
+            <a class="nav-link" href="#">Personagens</a>
+            <a class="nav-link" href="#">Trailers</a>
+        </section>
+    </section>
+</nav>
+
+<h1>Modelo de barra de navegação 2</h1>
+<nav class="navbar navbar-expand-lg bg-dark" data-bs-theme="dark">
+    <section class="container">
+        <a class="navbar-brand" href="#">Universidade Monstros</a>
+
+        <button class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#menuPrincipal"
+        aria-controls="menuPrincipal"
+        aria-expanded="false"
+        arial-label="Abrir navegação"
+        >
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <section class="collapse navbar-collapse" id="menuPrincipal">
+            <section class="navbar-nav ms-auto">
+                <a class="nav-link active" aria-current="page" href="">Inicio</a>
+                <a class="nav-link" href="">Inicio</a>
+                <a class="nav-link" href="">Inicio</a>
+            </section>
+        </section>
+    </section>
+</nav>
+
+<section id="Ex-Carousel" class="carousel slide">
+    <article class="carousel-inner">
+        <aside class="carousel-item active">
+            <img src="..." class="d-block w-100" alt="Imagem 1">
+        </aside>
+        <aside class="carousel-item ">
+            <img src="..." class="d-block w-100" alt="Imagem 1">
+        </aside>
+        <aside class="carousel-item ">
+            <img src="..." class="d-block w-100" alt="Imagem 1">
+        </aside>
+    </article>
+</section>
+
+
     <h1>Cartões</h1>
     <article class="card border-dark border-2 h-100 mb-4">
         <section class="card-body">
@@ -20,6 +74,7 @@
     <section class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 mb-4">
         <article class="col">
             <section class="card border-dark border-2 h-100">
+                 <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSk2gcXFBGg8n_HlMuup51Bohi-wegnLhOvFhrgtmSsaw&s=10" class="card-img-top" alt="Imagem Wazowski">
                 <section class="card-body">
                     <h2>Wazowski</h2>
                     <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quasi vitae amet magnam laudantium, atque recusandae sed hic. Cupiditate, dolorem. Amet aspernatur perspiciatis dolores suscipit laboriosam cupiditate exercitationem reiciendis nulla aperiam.</p>
@@ -29,13 +84,43 @@
     </section>
 
     <h1>Cartão 3</h1>
-    <section class="card border-dark border-2" style="width: 18rem;">
-        <img src="" class="card-img-top" alt="Imagem Sully">
+    <section class="card border-dark border-2 mb-4" style="width: 18rem;">
+        <img src="https://static.wikia.nocookie.net/herois/images/d/d6/Teenage_Sully.webp/revision/latest/scale-to-width/360?cb=20250619142945&path-prefix=pt-br" class="card-img-top" alt="Imagem Sully">
         <article class="card-body">
             <h5 class="card-title">Sully</h5>
             <p class="card-text">Sully .... </p>
             <a href="#" class="btn btn-primary">Ver Perfil</a>
         </article>
     </section>
+
+    <!-- 2 NOVOS CARTÕES LADO A LADO -->
+    <h1>Cartões Lado a Lado</h1>
+    <section class="card-group">
+        <article class="card border-dark border-2">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS62BPebGqrrAEmAUkfMynp7POO6cvDs0ilwGRmDL-mGQ&s=10" class="card-img-top" alt="Boo">
+            <section class="card-body">
+                <h5 class="card-title">Boo</h5>
+                <p class="card-text">Boo...</p>
+            </section>
+            <aside class="card-footer">
+                <small class="text-body-secondary">Atualizado agora</small>
+            </aside>
+        </article>
+
+        <article class="card border-dark border-2">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDqSKUSJScAfOMhDt0YvmoBrtYWX1HSal_Fofd_7hJJg&s=10" class="card-img-top" alt="Randall">
+            <section class="card-body">
+                <h5 class="card-title">Randall</h5>
+                <p class="card-text">Randall...</p>
+            </section>
+            <aside class="card-footer">
+                <small class="text-body-secondary">Atualizado agora</small>
+            </aside>
+        </article>
+    </section>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+
 </body>
 </html>
