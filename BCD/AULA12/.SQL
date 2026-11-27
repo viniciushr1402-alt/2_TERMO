@@ -1,202 +1,232 @@
-/* ============================================================================
-   SCRIPT UNIFICADO: PROJETOS DE BANCO DE DADOS (SENAI)
-   CONTEÚDO:
-     - PROJETO 1: Banco de Dados 360° (Central de Suporte de TI)
-     - PROJETO 2: Aulas 14 e 15 - Functions e Triggers (SmartCoffee)
-   ============================================================================ */
+USE smartcoffee_procedures_vini;
 
-
-/* ############################################################################
-   PROJETO 1: BANCO DE DADOS 360° - CENTRAL DE SUPORTE DE TI
-   ############################################################################ */
-
-/* ----------------------------------------------------------------------------
-   1.1 DIAGNÓSTICO E REGRAS DE NEGÓCIO (DOCUMENTAÇÃO)
-   ----------------------------------------------------------------------------
-   - PROBLEMAS CORRIGIDOS NA ESTRUTURA ANTIGA (CHAMADO_TI):
-     1. Redundância de dados: usuário, equipamento e técnico separados em
-        tabelas próprias para evitar repetição a cada chamado.
-     2. Grupos repetitivos: colunas 'problema1' e 'problema2' substituídas
-        por uma descrição adequada.
-   - REGRAS DE NEGÓCIO APLICADAS:
-     * RN01/RN02: Usuário possui nome obrigatório e e-mail único (UNIQUE).
-     * RN03: Equipamento possui patrimônio único (UNIQUE).
-     * RN04 a RN07: Relacionamentos 1:N entre Usuário, Equipamento e Técnico com Chamado.
-     * RN08: Técnico pode ser nulo (NULL) na abertura do chamado.
-     * RN09: Status restrito a 'ABERTO', 'EM_ATENDIMENTO' ou 'FINALIZADO' (CHECK).
-     * RN10: Data de abertura automática e descrição obrigatória.
-   ---------------------------------------------------------------------------- */
-
-/* ----------------------------------------------------------------------------
-   1.2 DDL (CRIAÇÃO DO BANCO E TABELAS - SUPORTE DE TI)
-   ---------------------------------------------------------------------------- */
-DROP DATABASE IF EXISTS suporte_ti_360;
-CREATE DATABASE suporte_ti_360;
-USE suporte_ti_360;
-
-CREATE TABLE USUARIO (
-    id_usuario INT AUTO_INCREMENT PRIMARY KEY,
-    nome VARCHAR(100) NOT NULL,
-    email VARCHAR(120) NOT NULL UNIQUE
-);
-
-CREATE TABLE EQUIPAMENTO (
-    id_equipamento INT AUTO_INCREMENT PRIMARY KEY,
-    patrimonio VARCHAR(30) NOT NULL UNIQUE,
-    modelo VARCHAR(100) NOT NULL
-);
-
-CREATE TABLE TECNICO (
-    id_tecnico INT AUTO_INCREMENT PRIMARY KEY,
-    nome VARCHAR(100) NOT NULL,
-    especialidade VARCHAR(80) NULL
-);
-
-CREATE TABLE CHAMADO (
-    id_chamado INT AUTO_INCREMENT PRIMARY KEY,
-    id_usuario INT NOT NULL,
-    id_equipamento INT NOT NULL,
-    id_tecnico INT NULL,
-    data_abertura DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    descricao VARCHAR(500) NOT NULL,
-    status VARCHAR(20) NOT NULL DEFAULT 'ABERTO',
-    CONSTRAINT fk_chamado_usuario FOREIGN KEY (id_usuario) REFERENCES USUARIO(id_usuario),
-    CONSTRAINT fk_chamado_equipamento FOREIGN KEY (id_equipamento) REFERENCES EQUIPAMENTO(id_equipamento),
-    CONSTRAINT fk_chamado_tecnico FOREIGN KEY (id_tecnico) REFERENCES TECNICO(id_tecnico),
-    CONSTRAINT chk_status_chamado CHECK (status IN ('ABERTO', 'EM_ATENDIMENTO', 'FINALIZADO'))
-);
-
-/* ----------------------------------------------------------------------------
-   1.3 NORMALIZAÇÃO E INDEXAÇÃO (3FN + ÍNDICES)
-   ---------------------------------------------------------------------------- */
-CREATE INDEX idx_chamado_status ON CHAMADO(status);
-CREATE INDEX idx_chamado_data ON CHAMADO(data_abertura);
-
-/* ----------------------------------------------------------------------------
-   1.4 DML (INSERÇÃO DE DADOS DE TESTE)
-   ---------------------------------------------------------------------------- */
-INSERT INTO USUARIO (nome, email) VALUES 
-('Ana Silva', 'ana.silva@techsupport.com'),
-('Carlos Souza', 'carlos.souza@techsupport.com'),
-('Mariana Costa', 'mariana.costa@techsupport.com');
-
-INSERT INTO EQUIPAMENTO (patrimonio, modelo) VALUES 
-('PAT-001', 'Notebook Dell Latitude 5420'),
-('PAT-002', 'Desktop Lenovo ThinkCentre'),
-('PAT-003', 'Monitor LG UltraWide 29');
-
-INSERT INTO TECNICO (nome, especialidade) VALUES 
-('Roberto Almeida', 'Redes e Infraestrutura'),
-('Fernanda Lima', 'Hardware e Manutenção');
-
-INSERT INTO CHAMADO (id_usuario, id_equipamento, id_tecnico, descricao, status) VALUES 
-(1, 1, 2, 'Notebook não liga após queda de energia.', 'FINALIZADO'),
-(2, 2, 1, 'Sem acesso à rede corporativa e pasta compartilhada.', 'EM_ATENDIMENTO'),
-(3, 3, NULL, 'Monitor piscando intermitentemente.', 'ABERTO');
-
-/* ----------------------------------------------------------------------------
-   1.5 TCL (CONTROLE DE TRANSAÇÕES)
-   ---------------------------------------------------------------------------- */
-START TRANSACTION;
-
-UPDATE CHAMADO 
-SET id_tecnico = 2, 
-    status = 'EM_ATENDIMENTO' 
-WHERE id_chamado = 3 
-  AND status = 'ABERTO';
-
-COMMIT;
-
-/* ----------------------------------------------------------------------------
-   1.6 DQL (CONSULTAS E RELATÓRIOS)
-   ---------------------------------------------------------------------------- */
-SELECT 
-    c.id_chamado AS ID,
-    c.data_abertura AS Abertura,
-    u.nome AS Solicitante,
-    e.patrimonio AS Patrimonio,
-    e.modelo AS Equipamento,
-    COALESCE(t.nome, 'Aguardando Técnico') AS Tecnico_Responsavel,
-    c.status AS Status,
-    c.descricao AS Problema
-FROM CHAMADO c
-INNER JOIN USUARIO u ON c.id_usuario = u.id_usuario
-INNER JOIN EQUIPAMENTO e ON c.id_equipamento = e.id_equipamento
-LEFT JOIN TECNICO t ON c.id_tecnico = t.id_tecnico
-ORDER BY c.data_abertura DESC;
-
-SELECT 
-    t.nome AS Tecnico,
-    t.especialidade AS Especialidade,
-    COUNT(c.id_chamado) AS Total_Chamados
-FROM TECNICO t
-LEFT JOIN CHAMADO c ON t.id_tecnico = c.id_tecnico
-GROUP BY t.id_tecnico, t.nome, t.especialidade;
-
-
-
-/* ############################################################################
-   PROJETO 2: AULAS 14 E 15 - FUNCTIONS E TRIGGERS (SMARTCOFFEE)
-   ############################################################################ */
-
-/* ----------------------------------------------------------------------------
-   2.1 ESTRUTURA BASE DO BANCO SMARTCOFFEE
-   ---------------------------------------------------------------------------- */
-DROP DATABASE IF EXISTS smartcoffee_db;
-CREATE DATABASE smartcoffee_db;
-USE smartcoffee_db;
-
-CREATE TABLE cliente (
-    id_cliente INT AUTO_INCREMENT PRIMARY KEY,
-    nome VARCHAR(100) NOT NULL,
-    email VARCHAR(120) NOT NULL UNIQUE,
-    pontos_fidelidade INT NOT NULL DEFAULT 0
-);
-
-CREATE TABLE produto (
-    id_produto INT AUTO_INCREMENT PRIMARY KEY,
-    nome VARCHAR(120) NOT NULL,
-    preco DECIMAL(10,2) NOT NULL
-);
-
-CREATE TABLE estoque (
-    id_estoque INT AUTO_INCREMENT PRIMARY KEY,
-    id_produto INT NOT NULL,
-    quantidade INT NOT NULL,
-    CONSTRAINT fk_estoque_produto FOREIGN KEY (id_produto) REFERENCES produto(id_produto)
-);
-
-INSERT INTO cliente (nome, email, pontos_fidelidade) VALUES
-('Lucas Mendes', 'lucas@email.com', 620),
-('Beatriz Alves', 'beatriz@email.com', 250),
-('João Pedro', 'joao@email.com', 80);
-
-INSERT INTO produto (nome, preco) VALUES
-('Café Espresso Tradicional', 8.00),
-('Cappuccino Cremoso', 12.50),
-('Pão de Queijo Artesanal', 6.50);
-
-INSERT INTO estoque (id_produto, quantidade) VALUES
-(1, 50),
-(2, 8),
-(3, 0);
-
-/* ----------------------------------------------------------------------------
-   2.2 REQUISITOS 1 A 4: FUNCTIONS
-   ---------------------------------------------------------------------------- */
+-- 1. Function calcular_total_item
 DELIMITER $$
+CREATE FUNCTION calcular_total_item(p_qtd INT, p_preco_unit DECIMAL(10,2))
+RETURNS DECIMAL(10,2)
+DETERMINISTIC
+BEGIN
+    RETURN p_qtd * p_preco_unit;
+END$$
 
--- Req 1: Total do item
-CREATE FUNCTION calcular_total_item(p_preco DECIMAL(10,2), p_quantidade INT)
+-- 2. Function classificar_fidelidade
+CREATE FUNCTION classificar_fidelidade(p_pontos INT)
+RETURNS VARCHAR(20)
+DETERMINISTIC
+BEGIN
+    IF p_pontos >= 150 THEN
+        RETURN 'OURO';
+    ELSEIF p_pontos >= 80 THEN
+        RETURN 'PRATA';
+    ELSE
+        RETURN 'BRONZE';
+    END IF;
+END$$
+
+-- 3. Function calcular_desconto
+CREATE FUNCTION calcular_desconto(p_valor DECIMAL(10,2), p_nivel VARCHAR(20))
+RETURNS DECIMAL(10,2)
+DETERMINISTIC
+BEGIN
+    IF p_nivel = 'OURO' THEN
+        RETURN ROUND(p_valor * 0.15, 2);
+    ELSEIF p_nivel = 'PRATA' THEN
+        RETURN ROUND(p_valor * 0.08, 2);
+    ELSE
+        RETURN 0.00;
+    END IF;
+END$$
+
+-- 4. Function situacao_estoque
+CREATE FUNCTION situacao_estoque(p_quantidade INT)
+RETURNS VARCHAR(25)
+DETERMINISTIC
+BEGIN
+    IF p_quantidade = 0 THEN
+        RETURN 'SEM ESTOQUE';
+    ELSEIF p_quantidade <= 5 THEN
+        RETURN 'ESTOQUE BAIXO';
+    ELSE
+        RETURN 'ESTOQUE NORMAL';
+    END IF;
+END$$
+DELIMITER ;
+
+-- 5. Testar todas em SELECT
+SELECT 
+    calcular_total_item(2, 13.90) AS total_item,
+    classificar_fidelidade(150) AS fidelidade,
+    calcular_desconto(100.00, classificar_fidelidade(150)) AS desconto,
+    situacao_estoque(4) AS situacao;
+
+SELECT 
+    c.nome,
+    c.pontos_fidelidade,
+    classificar_fidelidade(c.pontos_fidelidade) AS nivel
+FROM cliente c;
+
+SELECT 
+    p.nome,
+    p.preco,
+    e.quantidade,
+    situacao_estoque(e.quantidade) AS status_estoque
+FROM produto p
+JOIN estoque e ON p.id_produto = e.id_produto;
+
+-- 6. Criar auditoria_preco
+CREATE TABLE auditoria_preco (
+    id_auditoria INT AUTO_INCREMENT PRIMARY KEY,
+    id_produto INT NOT NULL,
+    preco_antigo DECIMAL(10,2) NOT NULL,
+    preco_novo DECIMAL(10,2) NOT NULL,
+    usuario VARCHAR(100),
+    data_alteracao DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 7. Trigger AFTER UPDATE de preço
+DELIMITER $$
+CREATE TRIGGER trg_auditoria_preco_after_update
+AFTER UPDATE ON produto
+FOR EACH ROW
+BEGIN
+    IF OLD.preco <> NEW.preco THEN
+        INSERT INTO auditoria_preco (id_produto, preco_antigo, preco_novo, usuario)
+        VALUES (NEW.id_produto, OLD.preco, NEW.preco, CURRENT_USER());
+    END IF;
+END$$
+
+-- 8. Trigger BEFORE UPDATE impedindo estoque negativo
+CREATE TRIGGER trg_impedir_estoque_negativo
+BEFORE UPDATE ON estoque
+FOR EACH ROW
+BEGIN
+    IF NEW.quantidade < 0 THEN
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'Erro: A quantidade em estoque não pode ser negativa.';
+    END IF;
+END$$
+DELIMITER ;
+
+-- 9. Criar log_exclusao_produto
+CREATE TABLE log_exclusao_produto (
+    id_log INT AUTO_INCREMENT PRIMARY KEY,
+    id_produto INT NOT NULL,
+    nome VARCHAR(120) NOT NULL,
+    preco DECIMAL(10,2) NOT NULL,
+    usuario VARCHAR(100),
+    data_exclusao DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 10. Trigger AFTER DELETE
+DELIMITER $$
+CREATE TRIGGER trg_log_exclusao_produto
+AFTER DELETE ON produto
+FOR EACH ROW
+BEGIN
+    INSERT INTO log_exclusao_produto (id_produto, nome, preco, usuario)
+    VALUES (OLD.id_produto, OLD.nome, OLD.preco, CURRENT_USER());
+END$$
+DELIMITER ;
+
+-- 11. Demonstrar operação bloqueada
+UPDATE estoque SET quantidade = -2 WHERE id_produto = 1;
+
+-- 12. Demonstrar histórico gerado automaticamente
+UPDATE produto SET preco = 9.50 WHERE id_produto = 1;
+SELECT * FROM auditoria_preco;
+
+INSERT INTO produto (id_categoria, nome, preco) VALUES (1, 'Café Coado', 6.00);
+DELETE FROM produto WHERE nome = 'Café Coado';
+SELECT * FROM log_exclusao_produto;
+
+-- 13. SHOW TRIGGERS
+SHOW TRIGGERS;
+
+-- 14. SHOW CREATE TRIGGER
+SHOW CREATE TRIGGER trg_auditoria_preco_after_update;
+SHOW CREATE TRIGGER trg_impedir_estoque_negativo;
+SHOW CREATE TRIGGER trg_log_exclusao_produto;
+
+-- 15. Explique: Function x Procedure x View x Trigger
+/*
+- Function: Rotina que recebe parâmetros, executa cálculos ou regras e retorna obrigatoriamente um único valor escalar. Pode ser usada dentro de comandos SELECT, WHERE e UPDATE.
+- Procedure: Rotina que agrupa várias instruções SQL e regras de negócio complexas (incluindo INSERT, UPDATE, DELETE e transações). É executada via comando CALL e pode usar parâmetros IN, OUT e INOUT.
+- View: Consulta SQL salva no banco que funciona como uma tabela virtual. Não armazena dados fisicamente, servindo para simplificar joins complexos e restringir acesso a colunas.
+- Trigger: Gatilho executado automaticamente pelo banco de dados antes (BEFORE) ou depois (AFTER) de eventos INSERT, UPDATE ou DELETE em uma tabela, usado para auditoria e validações automáticas.
+*/
+
+-- 16. Cite 3 regras em que CHECK/UNIQUE/FK seriam melhores que Trigger
+/*
+1. CHECK: Impedir que o preço do produto seja menor ou igual a zero (CHECK (preco > 0)) ou que a quantidade em estoque seja negativa (CHECK (quantidade >= 0)), pois a validação nativa da tabela é mais rápida e simples.
+2. UNIQUE: Impedir o cadastro de dois clientes com o mesmo e-mail (email VARCHAR(120) UNIQUE), pois o índice nativo garante unicidade com melhor desempenho e segurança contra concorrência.
+3. FOREIGN KEY: Impedir que um item_pedido seja inserido com um id_produto inexistente (FOREIGN KEY (id_produto) REFERENCES produto(id_produto)), garantindo integridade referencial diretamente pelo motor do banco.
+*/
+
+-- DESAFIO: crie uma automação própria e justifique a escolha do recurso.
+DELIMITER $$
+CREATE TRIGGER trg_baixar_estoque_item_pedido
+AFTER INSERT ON item_pedido
+FOR EACH ROW
+BEGIN
+    UPDATE estoque
+    SET quantidade = quantidade - NEW.quantidade
+    WHERE id_produto = NEW.id_produto;
+END$$
+DELIMITER ;
+
+/*
+Justificativa: A Trigger AFTER INSERT na tabela item_pedido garante que toda vez que um produto for adicionado a um pedido, o estoque seja reduzido automaticamente sem depender da aplicação ou de uma chamada manual de procedure. Além disso, se a quantidade vendida for maior que o saldo disponível, a constraint CHECK (quantidade >= 0) e a trigger do exercício 8 bloqueiam a operação automaticamente.
+*/
+
+
+
+
+-- Active: 1788435082238@@127.0.0.1@3308@smartcoffee_procedures_vini
+USE smartcoffee_procedures_vini;
+
+-- Exemplos de utilização:
+-- - Calculo de frete (valor do frete)
+-- - Escola (classificar médias com aprovado e reprovado)
+-- - Financeiro (calcular juros - valor corrigido)
+-- - Estoque (situação estoque - opções de checagem)
+
+-- EX 0: Estrutura básica (modelo)
+/*
+DELIMITER $$
+CREATE FUNCTION nome_funcao(parametro TIPO)
+RETURNS TIPO_DE_RETORNO
+DETERMINISTIC
+BEGIN
+    -- PROCESSAMENTO
+    RETURN VALOR;
+END $$
+DELIMITER ;
+*/
+-- Obs: RETURNS: informa qual tipo será devolvido. RETURN informa o resultado devolvido
+
+-- EX 1: Total de Item
+DROP FUNCTION IF EXISTS calcular_total_item;
+DELIMITER $$
+CREATE FUNCTION calcular_total_item
+(p_preco DECIMAL(10,2), p_quantidade INT)
 RETURNS DECIMAL(10,2)
 DETERMINISTIC
 BEGIN
     RETURN p_preco * p_quantidade;
 END $$
+DELIMITER ;
 
--- Req 2: Classificação de fidelidade
-CREATE FUNCTION classificar_fidelidade(p_pontos INT)
-RETURNS VARCHAR(20)
+-- OBS: Agora a função pode ser usada como se fosse uma função nativa
+-- Apresentar o resultado da FUNCTION
+SELECT nome, preco, calcular_total_item(preco, 3) AS Total_3_Unidades
+FROM produto;
+
+-- EX 2: COM DECISÃO - BASE EM FIDELIDADE
+DROP FUNCTION IF EXISTS classificar_fidelidade;
+DELIMITER $$
+CREATE FUNCTION classificar_fidelidade
+(p_pontos INT)
+RETURNS varchar(20)
 DETERMINISTIC
 BEGIN
     IF p_pontos >= 500 THEN
@@ -207,9 +237,19 @@ BEGIN
         RETURN 'BRONZE';
     END IF;
 END $$
+DELIMITER ;
 
--- Req 3: Cálculo de desconto por pontos
-CREATE FUNCTION calcular_desconto(p_valor DECIMAL(10,2), p_pontos INT)
+SELECT nome, pontos_fidelidade, classificar_fidelidade(pontos_fidelidade) AS Nível
+FROM cliente;
+
+-- EX 3: EXEMPLO COM VARIÁVEL LOCAL
+DROP FUNCTION IF EXISTS calcular_desconto;
+DELIMITER $$
+CREATE FUNCTION calcular_desconto
+(
+    p_valor DECIMAL(10,2),
+    p_pontos INT
+)
 RETURNS DECIMAL(10,2)
 DETERMINISTIC
 BEGIN
@@ -219,138 +259,28 @@ BEGIN
     ELSEIF p_pontos >= 200 THEN
         SET v_percentual = 0.05;
     ELSE
-        SET v_percentual = 0.00;
+        SET v_percentual = 0;
     END IF;
     RETURN p_valor * v_percentual;
 END $$
-
--- Req 4: Situação do estoque
-CREATE FUNCTION situacao_estoque(p_qtd INT)
-RETURNS VARCHAR(20)
-DETERMINISTIC
-BEGIN
-    IF p_qtd <= 0 THEN
-        RETURN 'SEM ESTOQUE';
-    ELSEIF p_qtd <= 10 THEN
-        RETURN 'BAIXO';
-    ELSE
-        RETURN 'NORMAL';
-    END IF;
-END $$
-
 DELIMITER ;
 
-/* ----------------------------------------------------------------------------
-   2.3 REQUISITO 5: CONSULTAS REAIS USANDO AS FUNCTIONS
-   ---------------------------------------------------------------------------- */
-SELECT id_produto, nome, preco, calcular_total_item(preco, 3) AS total_3_unidades
-FROM produto;
+-- OBS: DETERMINISTIC?
+-- Uma função marcada como DETERMINISTIC declara que, para os mesmos valores de entrada, o resultado será o mesmo.
 
-SELECT nome, pontos_fidelidade,
-       classificar_fidelidade(pontos_fidelidade) AS nivel_fidelidade,
-       calcular_desconto(50.00, pontos_fidelidade) AS desconto_em_50_reais
-FROM cliente;
+-- Comparações entre FUNCTION x PROCEDURE x VIEW
+-- VIEW: SELECT ... FROM view - consulta reutilizável - vw_pedidos_abertos
+-- PROCEDURE: CALL ... - processo com várias etapas - registrar_pedido
+-- FUNCTION: dentro da expressão / SELECT - cálculo ou classificação - calcular_desconto
 
-SELECT p.nome AS produto, e.quantidade, situacao_estoque(e.quantidade) AS status_estoque
-FROM estoque e
-INNER JOIN produto p ON e.id_produto = p.id_produto;
+-- ATIVIDADE AMPLIADA - AULAS 14 E 15
 
-/* ----------------------------------------------------------------------------
-   2.4 REQUISITOS 6 A 9: TABELAS DE LOG/AUDITORIA E TRIGGERS
-   ---------------------------------------------------------------------------- */
--- Req 6: Tabela de auditoria de preço
-CREATE TABLE auditoria_preco (
-    id_auditoria INT AUTO_INCREMENT PRIMARY KEY,
-    id_produto INT NOT NULL,
-    preco_anterior DECIMAL(10,2),
-    preco_novo DECIMAL(10,2),
-    alterado_em DATETIME DEFAULT CURRENT_TIMESTAMP
-);
+-- 1. Function calcular_total_item
 
--- Req 9 (Parte A): Tabela de log de exclusão
-CREATE TABLE log_exclusao_produto (
-    id_log INT AUTO_INCREMENT PRIMARY KEY,
-    id_produto INT,
-    nome_produto VARCHAR(120),
-    excluido_em DATETIME DEFAULT CURRENT_TIMESTAMP
-);
+-- 2. Function classificar_fidelidade
 
-DELIMITER $$
+-- 3. Function calcular_desconto
 
--- Req 7: Trigger AFTER UPDATE para auditar preço
-CREATE TRIGGER trg_produto_preco_update
-AFTER UPDATE ON produto
-FOR EACH ROW
-BEGIN
-    IF OLD.preco <> NEW.preco THEN
-        INSERT INTO auditoria_preco (id_produto, preco_anterior, preco_novo)
-        VALUES (NEW.id_produto, OLD.preco, NEW.preco);
-    END IF;
-END $$
+-- 4. Function situacao_estoque
 
--- Req 8: Trigger BEFORE UPDATE para bloquear estoque negativo
-CREATE TRIGGER trg_estoque_before_update
-BEFORE UPDATE ON estoque
-FOR EACH ROW
-BEGIN
-    IF NEW.quantidade < 0 THEN
-        SIGNAL SQLSTATE '45000'
-        SET MESSAGE_TEXT = 'Erro: Estoque não pode ficar negativo.';
-    END IF;
-END $$
-
--- Req 9 (Parte B): Trigger AFTER DELETE para log de exclusão
-CREATE TRIGGER trg_produto_after_delete
-AFTER DELETE ON produto
-FOR EACH ROW
-BEGIN
-    INSERT INTO log_exclusao_produto (id_produto, nome_produto)
-    VALUES (OLD.id_produto, OLD.nome);
-END $$
-
-DELIMITER ;
-
-/* ----------------------------------------------------------------------------
-   2.5 REQUISITOS 10, 11 E 12: TESTES PRÁTICOS E INSPEÇÃO
-   ---------------------------------------------------------------------------- */
--- Req 10: Operação bloqueada (descomente a linha abaixo para testar o erro SIGNAL):
--- UPDATE estoque SET quantidade = -5 WHERE id_produto = 1;
-
--- Req 11: Histórico gerado automaticamente (Antes -> Mudança -> Depois)
-SELECT id_produto, nome, preco AS preco_antes FROM produto WHERE id_produto = 1;
-UPDATE produto SET preco = 9.50 WHERE id_produto = 1;
-SELECT * FROM auditoria_preco ORDER BY id_auditoria DESC;
-
-DELETE FROM estoque WHERE id_produto = 3;
-DELETE FROM produto WHERE id_produto = 3;
-SELECT * FROM log_exclusao_produto ORDER BY id_log DESC;
-
--- Req 12: Gerenciamento
-SHOW TRIGGERS;
-SHOW CREATE TRIGGER trg_produto_preco_update;
-
-/* ----------------------------------------------------------------------------
-   2.6 REQUISITOS 13, 14 E DESAFIO FINAL (RESPOSTAS TEÓRICAS)
-   ----------------------------------------------------------------------------
-   13. TRÊS SITUAÇÕES EM QUE CONSTRAINT É MELHOR QUE TRIGGER:
-       a) Valores positivos (ex: preco > 0): CHECK é declarativo e mais rápido.
-       b) Evitar e-mails duplicados: UNIQUE garante integridade direta via índice.
-       c) Integridade entre tabelas: FOREIGN KEY evita registros órfãos nativamente.
-
-   14. QUANDO USAR FUNCTION, PROCEDURE, VIEW E TRIGGER:
-       - VIEW: Salvar consultas SELECT complexas como tabela virtual de leitura.
-       - FUNCTION: Cálculos/classificações que retornam um único valor (RETURN)
-         e podem ser usados dentro de SELECT/WHERE.
-       - PROCEDURE: Processos completos de várias etapas chamados via CALL.
-       - TRIGGER: Reação automática a eventos (INSERT/UPDATE/DELETE) para
-         validação (BEFORE) ou auditoria/logs (AFTER).
-
-   DESAFIO FINAL - AUTOMAÇÃO PARA O SMARTCOFFEE:
-       - Proposta: Trigger AFTER UPDATE na tabela de pedidos que, ao mudar o
-         status do pedido para 'FINALIZADO', soma automaticamente 1 ponto a
-         cada R$ 1,00 gasto na coluna 'pontos_fidelidade' do cliente.
-       - Justificativa: Deve ser uma TRIGGER porque reage automaticamente a
-         uma mudança de estado na tabela e atualiza outra tabela sem retornar
-         um valor escalar para consultas, garantindo que a pontuação nunca
-         deixe de ser contabilizada.
-   ---------------------------------------------------------------------------- */
+-- 5. Testar todas em SELECT
