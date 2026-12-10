@@ -1,4 +1,4 @@
-const { carregarDados } = require("./aula1");
+const { carregarDados } = require("./aula01");
 
 function gerarRelatorioStatus(maquinas) {
     console.log("=== RELATORIO DO SUPERVISOR ===");
