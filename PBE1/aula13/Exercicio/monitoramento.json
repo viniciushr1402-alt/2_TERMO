@@ -1,0 +1,23 @@
+[
+     {
+          "codigo": "S01",
+          "tipo": "Temperatura",
+          "valor": 75.2,
+          "unidade": "°C",
+          "status": "Normal"
+     },
+     {
+          "codigo": "S02",
+          "tipo": "Pressão",
+          "valor": 8.5,
+          "unidade": "bar",
+          "status": "Alerta"
+     },
+     {
+          "codigo": "S03",
+          "tipo": "Vibração",
+          "valor": 1.2,
+          "unidade": "mm/s",
+          "status": "Normal"
+     }
+]
