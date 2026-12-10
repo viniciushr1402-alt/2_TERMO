@@ -1,0 +1,310 @@
+
+.inicio button a {
+    color: white;
+    text-decoration: none;
+}
+
+
+.classicos,
+.herois,
+.hoje {
+    padding: 50px 5%;
+}
+
+.classicos h2,
+.herois h2,
+.hoje h2 {
+    margin-top: 0;
+}
+
+.herois .container {
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto 35px;
+}
+
+.herois .container h2,
+.herois .container p {
+    margin-left: 0;
+    margin-right: 0;
+    width: auto;
+}
+
+.herois .container p {
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+
+.classicos .cards ul{
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 50px;
+    list-style: none;
+    margin-left: 350px;
+    
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+.herois .cards ul {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 50px;
+    list-style: none;
+    margin-left: 60px;
+    
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.classicos .cards li,
+.herois .cards li {
+    min-width: 0;
+    background-color: #0d0f42;
+    border-radius: 25px;
+    padding: 20px;
+    color: aliceblue;
+}
+
+.classicos .cards img,
+.herois .cards img {
+    width: 100%;
+   
+    object-fit: cover;
+    border-radius: 18px;
+}
+
+
+
+.hoje .tituloHoje{
+    width: 600px;
+}
+.hoje {
+    min-width: 0;
+}
+
+.footer {
+    padding: 30px 5%;
+    background-color: black;
+    color: white;
+}
+
+
+
+
+@media screen and (max-width: 1024px) {
+    header {
+        flex-wrap: wrap;
+        justify-content: center;
+        text-align: center;
+    }
+
+    header .menu {
+        justify-content: center;
+        gap: 16px;
+    }
+
+    .inicio {
+        gap: 28px;
+    }
+
+    .classicos .cards ul,
+    .herois .cards ul,
+    .hoje  ul {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+
+
+@media screen and (max-width: 768px) {
+    header {
+        flex-direction: column;
+        padding: 20px 16px;
+        gap: 20px;
+    }
+
+    header .menu {
+        width: 100%;
+        justify-content: center;
+        gap: 14px;
+    }
+
+    .inicio {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 40px 20px;
+        gap: 30px;
+    }
+
+    .inicio .bannerTema {
+        width: 100%;
+        max-width: 500px;
+        margin: 0 auto;
+    }
+
+    .classicos,
+    .herois,
+    .hoje {
+        padding: 35px 20px;
+    }
+
+    .classicos .cards ul,
+    .herois .cards ul {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .classicos .cards li,
+    .herois .cards li {
+        padding: 14px;
+    }
+}
+
+
+
+
+@media screen and (max-width: 480px) {
+    header {
+        padding: 16px 12px;
+    }
+
+    header .menu {
+        gap: 12px;
+    }
+
+    header .menu a {
+        font-size: 0.9rem;
+    }
+
+    .inicio {
+        padding: 30px 16px;
+    }
+
+    .inicio h1 {
+        font-size: 2.3rem;
+    }
+
+    .inicio p {
+        font-size: 0.95rem;
+    }
+
+    .inicio button {
+        max-width: 100%;
+        font-size: 1rem;
+    }
+
+    .classicos,
+    .herois,
+    .hoje {
+        padding: 30px 16px;
+    }
+
+    
+}
+
+
+.hoje ul {
+
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    padding: 20px 8%;
+    align-items: center;
+    margin-left: 250px;
+    justify-content: space-between;
+   
+}
+
+.hoje li{
+    
+    border-radius: 25px;
+    width: 500px;
+    padding: 20px;
+    list-style-type: none;
+    
+    
+}
+
+.hoje img {
+    border-radius: 25px;
+}
+
+.hoje .liFundoAzul {
+    background-color: #2194ad;
+    color: black;
+   
+}
+
+.hoje .liFundoAmarelo {
+    background-color: rgb(204, 204, 17);
+    color: black;
+}
+.hoje .numero {
+    color: #e51b70;
+}
+
+.sobre {
+   
+    padding: 30px;
+    height: 450px;
+    text-align: center;
+    
+    background:
+    
+     linear-gradient(90deg, #6336f3 0%, #f12d7e 100%);
+        
+}
+
+.sobre article {
+    margin-top: 100px;
+}
+
+.sobre h4 {
+    color: rgb(204, 204, 17);
+}
+
+.nostalgia{
+    color: white;
+    
+}
+
+.play{
+    color: #e51b70;
+    margin-left: -550px;
+   
+
+}
+
+footer{
+    
+    padding: 30px;
+    display: flex;
+    justify-content: space-between;
+    background-color: #100820;
+}
+
+footer p {
+    text-align: center;
+    
+}
+
+footer a {
+    text-decoration: none;
+    color: #22BBDD;
+   
+    
+}
+
+footer nav {
+    display: flex;
+}
+
+footer nav ul li {
+    height: 30px;
+    text-decoration: none;
+    list-style-type: none;
+    
+
+}

@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Almoxarifado 360° | Gestão Industrial &amp; Estoque</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- BARRA SUPERIOR -->
+  <aside class="top-strip py-2 px-3">
+    <section class="container-xl d-flex justify-content-between align-items-center flex-wrap gap-2">
+      <p class="mb-0"><span class="status-dot"></span>Plataforma <strong>Almoxarifado 360°</strong> • Controle Industrial</p>
+      <p class="mb-0">Comercial: (19) 3441-3600 • Limeira - SP</p>
+    </section>
+  </aside>
+
+  <!-- MENU PRINCIPAL -->
+  <header class="navbar navbar-expand-lg sticky-top bg-white border-bottom shadow-sm">
+    <nav class="container-xl py-1">
+      <a href="#" class="navbar-brand logo d-flex align-items-center gap-2">
+        <span class="logo-mark">360°</span>
+        <span>Almoxarifado<em>360</em></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <section class="collapse navbar-collapse justify-content-between" id="menuPrincipal">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="#o-que-e">O que é Almoxarifado</a></li>
+          <li class="nav-item"><a class="nav-link" href="#quem-somos">Quem Somos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#servicos">Serviços</a></li>
+          <li class="nav-item"><a class="nav-link" href="#garantias">Garantias</a></li>
+          <li class="nav-item"><a class="nav-link" href="#sistema">Painel Estoque</a></li>
+          <li class="nav-item"><a class="nav-link" href="#precos">Preços</a></li>
+          <li class="nav-item"><a class="nav-link" href="#feedback-faq">Avaliações &amp; Dúvidas</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contato">Contato</a></li>
+        </ul>
+        <a href="#solicitar" class="btn btn-orange btn-sm">Solicitar Serviço</a>
+      </section>
+    </nav>
+  </header>
+
+  <!-- 1. BANNER PRINCIPAL -->
+  <section class="hero">
+    <article class="container-xl position-relative z-1">
+      <section class="row align-items-center g-5">
+        <header class="col-lg-7">
+          <span class="hero-eyebrow">Gestão Industrial &amp; Controle de Estoque</span>
+          <h1>Transforme o seu almoxarifado com <span>precisão, agilidade</span> e zero perdas.</h1>
+          <p class="lead-hero">Solução completa para controle de materiais, cadastro de fornecedores, pedidos por setor e acompanhamento em tempo real.</p>
+          <nav class="d-flex flex-wrap gap-3 mb-4">
+            <a href="#solicitar" class="btn btn-orange">Solicitar Implantação</a>
+            <a href="#sistema" class="btn btn-outline-light">Ver Painel de Estoque</a>
+          </nav>
+          <ul class="hero-trust-strip list-unstyled d-flex flex-wrap gap-4 pt-3 mb-0">
+            <li><strong>✔ 99,8%</strong> de Disponibilidade</li>
+            <li><strong>✔ Zero Estoque Negativo</strong></li>
+            <li><strong>✔ Suporte Especializado</strong></li>
+          </ul>
+        </header>
+
+        <aside class="col-lg-5">
+          <article class="hero-card">
+            <header class="hero-card-header d-flex justify-content-between align-items-center">
+              <h2 class="h6 fw-bold text-white mb-0">Diferenciais de Segurança</h2>
+              <span class="pill-live">● ATIVO</span>
+            </header>
+            <ul class="list-unstyled d-flex flex-column gap-3 mb-0">
+              <li class="hero-metric-item d-flex justify-content-between align-items-center">
+                <section><small>Organização do Banco de Dados</small><strong>Cadastro Único sem Duplicidade</strong></section>
+                <span class="metric-tag">100%</span>
+              </li>
+              <li class="hero-metric-item d-flex justify-content-between align-items-center">
+                <section><small>Segurança nas Retiradas</small><strong>Atualização Simultânea do Saldo</strong></section>
+                <span class="metric-tag">SEGURO</span>
+              </li>
+              <li class="hero-metric-item d-flex justify-content-between align-items-center">
+                <section><small>Preservação de Histórico</small><strong>Bloqueio contra Exclusão Indevida</strong></section>
+                <span class="metric-tag">ATIVO</span>
+              </li>
+            </ul>
+          </article>
+        </aside>
+      </section>
+    </article>
+  </section>
+
+  <!-- 2. NÚMEROS DE RESULTADOS -->
+  <section class="container-xl stats-wrapper">
+    <ul class="row g-3 list-unstyled mb-0">
+      <li class="col-md-6 col-lg-3">
+        <article class="stat-card h-100">
+          <h2 class="stat-title">Precisão do Estoque</h2>
+          <p class="stat-number">99,8%</p>
+          <p class="stat-foot mb-0">Fim das diferenças nas prateleiras</p>
+        </article>
+      </li>
+      <li class="col-md-6 col-lg-3">
+        <article class="stat-card accent h-100">
+          <h2 class="stat-title">Valor em Estoque</h2>
+          <p class="stat-number">R$ 32.027,50</p>
+          <p class="stat-foot mb-0">1.607 itens ativos controlados</p>
+        </article>
+      </li>
+      <li class="col-md-6 col-lg-3">
+        <article class="stat-card h-100">
+          <h2 class="stat-title">Redução de Retrabalho</h2>
+          <p class="stat-number">-78%</p>
+          <p class="stat-foot mb-0">Fim das planilhas manuais</p>
+        </article>
+      </li>
+      <li class="col-md-6 col-lg-3">
+        <article class="stat-card h-100">
+          <h2 class="stat-title">Avaliação dos Clientes</h2>
+          <p class="stat-number">4,9 / 5 ★</p>
+          <p class="stat-foot mb-0">Satisfação comprovada na indústria</p>
+        </article>
+      </li>
+    </ul>
+  </section>
+
+  <main class="container-xl">
+
+    <!-- 3. O QUE É UM ALMOXARIFADO & GALERIA DE IMAGENS -->
+    <section class="section-block" id="o-que-e">
+      <header class="section-head">
+        <span class="section-tag">Conceito</span>
+        <h2>O que é um Almoxarifado?</h2>
+        <p>É o setor responsável por guardar, organizar e controlar todos os materiais e ferramentas que mantêm a empresa funcionando sem interrupções.</p>
+      </header>
+
+      <article class="surface-card mb-4">
+        <section class="row align-items-center g-4">
+          <section class="col-lg-6">
+            <h3 class="h4 fw-bold text-navy mb-3">O coração do abastecimento industrial</h3>
+            <p class="text-body-custom mb-3">Diferente de um simples depósito, o <strong>almoxarifado</strong> trabalha com controle rigoroso de entrada, armazenamento e saída de insumos, garantindo que cada peça esteja no lugar certo e na quantidade exata.</p>
+            <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
+              <li class="about-box">
+                <strong>1. Recebimento e Conferência</strong>
+                <span>Verificação de notas fiscais, qualidade e quantidade antes de guardar o material.</span>
+              </li>
+              <li class="about-box">
+                <strong>2. Armazenagem Organizada</strong>
+                <span>Identificação por corredores e prateleiras para agilizar a localização diária.</span>
+              </li>
+              <li class="about-box">
+                <strong>3. Distribuição Controlada</strong>
+                <span>Entrega rápida para os setores da fábrica com baixa automática no sistema.</span>
+              </li>
+            </ul>
+          </section>
+
+          <figure class="col-lg-6 mb-0">
+            <img src="img/almoxarifado-principal.jpg" alt="Visão geral do almoxarifado organizado" class="img-showcase-main" />
+            <figcaption class="img-caption">Exemplo 1: Visão geral de corredores e prateleiras identificadas</figcaption>
+          </figure>
+        </section>
+      </article>
+
+      <!-- ESPAÇOS PARA EXEMPLOS DE IMAGENS -->
+      <ul class="row g-4 list-unstyled mb-0">
+        <li class="col-md-4">
+          <figure class="img-card h-100 mb-0">
+            <img src="img/exemplo-prateleiras.jpg" alt="Organização de prateleiras e etiquetas" />
+            <figcaption>
+              <strong>Etiquetagem e Prateleiras</strong>
+              <span>Troque por uma foto das estantes ou códigos dos materiais </span>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="col-md-4">
+          <figure class="img-card h-100 mb-0">
+            <img src="img/exemplo-conferencia.jpg" alt="Conferência de entrada de materiais" />
+            <figcaption>
+              <strong>Conferência de Entrada</strong>
+              <span>Troque por uma foto do recebimento ou leitura de nota fiscal </span>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="col-md-4">
+          <figure class="img-card h-100 mb-0">
+            <img src="img/exemplo-equipamentos.jpg" alt="Ferramentas e peças industriais" />
+            <figcaption>
+              <strong>Controle de Peças e Insumos</strong>
+              <span>Troque por uma foto de ferramentas, parafusos ou EPIs</span>
+            </figcaption>
+          </figure>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 4. QUEM SOMOS -->
+    <section class="section-block" id="quem-somos">
+      <header class="section-head">
+        <span class="section-tag">Institucional</span>
+        <h2>Quem Somos Nós</h2>
+        <p>Especialistas em organização de almoxarifados e controle operacional para indústrias.</p>
+      </header>
+
+      <article class="surface-card">
+        <section class="row align-items-center g-4">
+          <section class="col-lg-7">
+            <h3 class="h4 fw-bold text-navy mb-3">Tecnologia aplicada à rotina real da fábrica</h3>
+            <p class="text-body-custom mb-3">O <strong>Almoxarifado 360°</strong> foi criado no <strong>SENAI "Luiz Varga" (Limeira - SP)</strong> para eliminar erros causados por controles manuais, planilhas repetidas e falta de comunicação entre compras e produção.</p>
+            <p class="text-body-custom mb-4">Nosso sistema conecta materiais, prateleiras, fornecedores e setores da fábrica em um só lugar, facilitando o dia a dia da equipe.</p>
+            <ul class="row g-3 list-unstyled mb-0">
+              <li class="col-sm-6">
+                <article class="about-box h-100">
+                  <strong>Missão</strong>
+                  <span>Garantir controle total do estoque e rapidez no abastecimento da fábrica.</span>
+                </article>
+              </li>
+              <li class="col-sm-6">
+                <article class="about-box h-100">
+                  <strong>Visão</strong>
+                  <span>Ser referência em organização e controle de materiais industriais.</span>
+                </article>
+              </li>
+            </ul>
+          </section>
+
+          <aside class="col-lg-5">
+            <article class="team-card-panel">
+              <h3>Nossa Equipe</h3>
+              <p>Time responsável pelo desenvolvimento e organização do projeto:</p>
+              <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
+                <li class="team-member d-flex justify-content-between align-items-center">
+                  <strong>Vinicius Henrique</strong><span class="team-role">Criação do Site (HTML &amp; CSS)</span>
+                </li>
+                <li class="team-member d-flex justify-content-between align-items-center">
+                  <strong>Rebeca</strong><span class="team-role">Estrutura de Dados &amp; Visual</span>
+                </li>
+                <li class="team-member d-flex justify-content-between align-items-center">
+                  <strong>Duda</strong><span class="team-role">Banco de Dados &amp; Documentação</span>
+                </li>
+                <li class="team-member d-flex justify-content-between align-items-center">
+                  <strong>Samira</strong><span class="team-role">Dicionário de Dados &amp; Testes</span>
+                </li>
+              </ul>
+            </article>
+          </aside>
+        </section>
+      </article>
+    </section>
+
+    <!-- 5. NOSSOS SERVIÇOS -->
+    <section class="section-block" id="servicos">
+      <header class="section-head">
+        <span class="section-tag">Soluções</span>
+        <h2>Nossos Serviços</h2>
+        <p>Tudo o que sua empresa precisa para organizar e controlar o fluxo de materiais.</p>
+      </header>
+
+      <ul class="row g-4 list-unstyled mb-0">
+        <li class="col-md-6 col-lg-4">
+          <article class="service-card h-100">
+            <section>
+              <span class="service-badge">01</span>
+              <h3>Organização do Cadastro</h3>
+              <p>Limpeza de planilhas antigas, eliminação de itens repetidos e organização completa da base de dados.</p>
+            </section>
+            <a href="#solicitar" class="service-link">Solicitar serviço →</a>
+          </article>
+        </li>
+        <li class="col-md-6 col-lg-4">
+          <article class="service-card h-100">
+            <section>
+              <span class="service-badge">02</span>
+              <h3>Controle de Entradas e Saídas</h3>
+              <p>Registro rápido de compras por Nota Fiscal e retiradas por setor, atualizando o saldo automaticamente.</p>
+            </section>
+            <a href="#solicitar" class="service-link">Solicitar serviço →</a>
+          </article>
+        </li>
+        <li class="col-md-6 col-lg-4">
+          <article class="service-card h-100">
+            <section>
+              <span class="service-badge">03</span>
+              <h3>Gestão de Setores</h3>
+              <p>Cadastro dos departamentos da fábrica com status de funcionamento, responsável e ramal interno.</p>
+            </section>
+            <a href="#solicitar" class="service-link">Solicitar serviço →</a>
+          </article>
+        </li>
+        <li class="col-md-6 col-lg-4">
+          <article class="service-card h-100">
+            <section>
+              <span class="service-badge">04</span>
+              <h3>Cadastro de Fornecedores</h3>
+              <p>Controle centralizado com CNPJ único, histórico de entregas e proteção dos registros de compras.</p>
+            </section>
+            <a href="#solicitar" class="service-link">Solicitar serviço →</a>
+          </article>
+        </li>
+        <li class="col-md-6 col-lg-4">
+          <article class="service-card h-100">
+            <section>
+              <span class="service-badge">05</span>
+              <h3>Aviso de Estoque Mínimo</h3>
+              <p>Definição de quantidade mínima e máxima por prateleira com alerta visual antes de faltar material.</p>
+            </section>
+            <a href="#solicitar" class="service-link">Solicitar serviço →</a>
+          </article>
+        </li>
+        <li class="col-md-6 col-lg-4">
+          <article class="service-card h-100">
+            <section>
+              <span class="service-badge">06</span>
+              <h3>Relatórios e Consultas</h3>
+              <p>Pesquisa rápida por período para fechamento mensal, valor total em estoque e conferência de histórico.</p>
+            </section>
+            <a href="#solicitar" class="service-link">Solicitar serviço →</a>
+          </article>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 6. GARANTIAS -->
+    <section class="section-block" id="garantias">
+      <header class="section-head">
+        <span class="section-tag">Segurança</span>
+        <h2>Por que confiar no Almoxarifado 360°?</h2>
+        <p>Quatro proteções automáticas que evitam falhas no controle do seu estoque.</p>
+      </header>
+
+      <ul class="row g-3 list-unstyled mb-0">
+        <li class="col-md-6 col-lg-3">
+          <article class="pillar-card h-100">
+            <span class="pillar-num">GARANTIA 01</span>
+            <h3>Sem Estoque Negativo</h3>
+            <p class="mb-0">O sistema bloqueia qualquer saída maior do que a quantidade disponível na prateleira.</p>
+          </article>
+        </li>
+        <li class="col-md-6 col-lg-3">
+          <article class="pillar-card h-100">
+            <span class="pillar-num">GARANTIA 02</span>
+            <h3>Registro Seguro</h3>
+            <p class="mb-0">A movimentação e o saldo são salvos juntos. Se ocorrer algum erro, nada fica pela metade.</p>
+          </article>
+        </li>
+        <li class="col-md-6 col-lg-3">
+          <article class="pillar-card h-100">
+            <span class="pillar-num">GARANTIA 03</span>
+            <h3>Histórico Protegido</h3>
+            <p class="mb-0">Materiais, setores e fornecedores já utilizados não podem ser apagados por engano.</p>
+          </article>
+        </li>
+        <li class="col-md-6 col-lg-3">
+          <article class="pillar-card h-100">
+            <span class="pillar-num">GARANTIA 04</span>
+            <h3>Busca Rápida</h3>
+            <p class="mb-0">Consultas por data e relatórios mensais abrem na hora, mesmo com milhares de itens.</p>
+          </article>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 7. PAINEL OPERACIONAL (SEM DIV, TABLE, TR, TH, TD E SEM ROLE) -->
+    <section class="section-block" id="sistema">
+      <header class="section-head">
+        <span class="section-tag">Demonstração</span>
+        <h2>Painel Operacional do Almoxarifado</h2>
+        <p>Clique nas abas abaixo para visualizar o estoque, materiais, fornecedores, setores e movimentações.</p>
+      </header>
+
+      <article class="surface-card">
+        <ul class="nav nav-tabs corporate-tabs mb-4">
+          <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#panel-estoque" type="button">Posição de Estoque</button></li>
+          <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#panel-materiais" type="button">Materiais</button></li>
+          <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#panel-fornecedores" type="button">Fornecedores</button></li>
+          <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#panel-setores" type="button">Setores</button></li>
+          <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#panel-historico" type="button">Histórico</button></li>
+        </ul>
+
+        <section class="tab-content">
+          <!-- ABA 1: ESTOQUE -->
+          <section class="tab-pane fade show active" id="panel-estoque">
+            <section class="data-grid-wrap">
+              <header class="data-grid-header grid-8-estoque">
+                <span>ID</span><span>Material</span><span>Prateleira</span><span>Saldo Atual</span><span>Mín / Máx</span><span>Valor Unit.</span><span>Total</span><span>Status</span>
+              </header>
+              <ul class="list-unstyled mb-0">
+                <li class="data-grid-row grid-8-estoque">
+                  <span>#01</span><span><strong>Chapa de Aço 1020</strong></span><span><em class="badge-pill badge-navy">PRAT-A01</em></span><span><strong>120 UN</strong></span><span>50 / 300 UN</span><span>R$ 185,50</span><span><strong>R$ 22.260,00</strong></span><span><em class="badge-pill badge-success">NORMAL</em></span>
+                </li>
+                <li class="data-grid-row grid-8-estoque">
+                  <span>#02</span><span><strong>Parafuso Sextavado M10</strong></span><span><em class="badge-pill badge-navy">PRAT-B03</em></span><span><strong>1.200 UN</strong></span><span>500 / 5.000 UN</span><span>R$ 1,25</span><span><strong>R$ 1.500,00</strong></span><span><em class="badge-pill badge-success">NORMAL</em></span>
+                </li>
+                <li class="data-grid-row grid-8-estoque">
+                  <span>#03</span><span><strong>Óleo Hidráulico VG 68</strong></span><span><em class="badge-pill badge-navy">PRAT-C02</em></span><span><strong class="text-danger">12 LT</strong></span><span>15 / 100 LT</span><span>R$ 340,00</span><span><strong>R$ 4.080,00</strong></span><span><em class="badge-pill badge-danger">REPOR</em></span>
+                </li>
+                <li class="data-grid-row grid-8-estoque">
+                  <span>#04</span><span><strong>Disco de Corte 7 Pol</strong></span><span><em class="badge-pill badge-navy">PRAT-B07</em></span><span><strong>275 UN</strong></span><span>100 / 800 UN</span><span>R$ 14,90</span><span><strong>R$ 4.097,50</strong></span><span><em class="badge-pill badge-success">NORMAL</em></span>
+                </li>
+              </ul>
+            </section>
+          </section>
+
+          <!-- ABA 2: MATERIAIS -->
+          <section class="tab-pane fade" id="panel-materiais">
+            <section class="data-grid-wrap">
+              <header class="data-grid-header grid-6-materiais">
+                <span>ID</span><span>Nome</span><span>Descrição</span><span>Valor Unit.</span><span>Unid.</span><span>Local</span>
+              </header>
+              <ul class="list-unstyled mb-0">
+                <li class="data-grid-row grid-6-materiais">
+                  <span>1</span><span><strong>Chapa de Aço 1020</strong></span><span>Chapa laminada a frio 2mm x 1000mm</span><span>R$ 185,50</span><span>UN</span><span>Corredor A1</span>
+                </li>
+                <li class="data-grid-row grid-6-materiais">
+                  <span>2</span><span><strong>Parafuso Sextavado M10</strong></span><span>Aço inox 304 rosca métrica</span><span>R$ 1,25</span><span>UN</span><span>Corredor B2</span>
+                </li>
+                <li class="data-grid-row grid-6-materiais">
+                  <span>3</span><span><strong>Óleo Hidráulico VG 68</strong></span><span>Bombona industrial 20 litros</span><span>R$ 340,00</span><span>LT</span><span>Área Química C1</span>
+                </li>
+                <li class="data-grid-row grid-6-materiais">
+                  <span>4</span><span><strong>Disco de Corte 7 Pol</strong></span><span>Disco abrasivo para metais ferrosos</span><span>R$ 14,90</span><span>UN</span><span>Corredor B4</span>
+                </li>
+              </ul>
+            </section>
+          </section>
+
+          <!-- ABA 3: FORNECEDORES -->
+          <section class="tab-pane fade" id="panel-fornecedores">
+            <section class="data-grid-wrap">
+              <header class="data-grid-header grid-6-fornecedores">
+                <span>ID</span><span>CNPJ</span><span>Empresa</span><span>E-mail</span><span>Telefone</span><span>Cidade</span>
+              </header>
+              <ul class="list-unstyled mb-0">
+                <li class="data-grid-row grid-6-fornecedores">
+                  <span>1</span><span>12.345.678/0001-90</span><span><strong>Aços Brasil Ltda</strong></span><span>vendas@acosbrasil.com.br</span><span>(19) 3441-1020</span><span>Limeira</span>
+                </li>
+                <li class="data-grid-row grid-6-fornecedores">
+                  <span>2</span><span>98.765.432/0001-10</span><span><strong>Fixadores SP S.A.</strong></span><span>contato@fixadoressp.com.br</span><span>(19) 3442-5588</span><span>Piracicaba</span>
+                </li>
+                <li class="data-grid-row grid-6-fornecedores">
+                  <span>3</span><span>45.123.789/0001-55</span><span><strong>LubriTech Industrial</strong></span><span>comercial@lubritech.com.br</span><span>(11) 4004-9900</span><span>Campinas</span>
+                </li>
+              </ul>
+            </section>
+          </section>
+
+          <!-- ABA 4: SETORES -->
+          <section class="tab-pane fade" id="panel-setores">
+            <section class="data-grid-wrap">
+              <header class="data-grid-header grid-5-setores">
+                <span>Código</span><span>Setor</span><span>Responsável</span><span>Localização</span><span>Status</span>
+              </header>
+              <ul class="list-unstyled mb-0">
+                <li class="data-grid-row grid-5-setores">
+                  <span><strong>SET-01</strong></span><span>Usinagem Pesada</span><span>Carlos Mendes</span><span>Galpão 1 - Ala Norte</span><span><em class="badge-pill badge-success">DISPONÍVEL</em></span>
+                </li>
+                <li class="data-grid-row grid-5-setores">
+                  <span><strong>SET-02</strong></span><span>Manutenção Mecânica</span><span>Fernanda Alves</span><span>Galpão 2 - Central</span><span><em class="badge-pill badge-success">DISPONÍVEL</em></span>
+                </li>
+                <li class="data-grid-row grid-5-setores">
+                  <span><strong>SET-03</strong></span><span>Pintura Industrial</span><span>Roberto Silva</span><span>Galpão 3 - Ala Sul</span><span><em class="badge-pill badge-danger">INDISPONÍVEL</em></span>
+                </li>
+              </ul>
+            </section>
+          </section>
+
+          <!-- ABA 5: HISTÓRICO -->
+          <section class="tab-pane fade" id="panel-historico">
+            <section class="data-grid-wrap">
+              <header class="data-grid-header grid-8-historico">
+                <span>#ID</span><span>Data / Hora</span><span>Tipo</span><span>Material</span><span>Qtd.</span><span>Origem / Destino</span><span>Ramal</span><span>Observação</span>
+              </header>
+              <ul class="list-unstyled mb-0">
+                <li class="data-grid-row grid-8-historico">
+                  <span>#04</span><span>07/11/2026 16:00</span><span><em class="badge-pill badge-warning">SAÍDA</em></span><span><strong>Disco de Corte 7 Pol</strong></span><span>25 UN</span><span>Setor: Manutenção Mecânica</span><span>4315</span><span>Manutenção linha 2</span>
+                </li>
+                <li class="data-grid-row grid-8-historico">
+                  <span>#03</span><span>06/11/2026 14:20</span><span><em class="badge-pill badge-warning">SAÍDA</em></span><span><strong>Chapa de Aço 1020</strong></span><span>30 UN</span><span>Setor: Usinagem Pesada</span><span>4210</span><span>Pedido OP-104</span>
+                </li>
+                <li class="data-grid-row grid-8-historico">
+                  <span>#02</span><span>05/11/2026 10:15</span><span><em class="badge-pill badge-success">ENTRADA</em></span><span><strong>Parafuso Sextavado M10</strong></span><span>1.200 UN</span><span>Fornecedor: Fixadores SP S.A.</span><span>4105</span><span>NF 8890 - Reposição</span>
+                </li>
+                <li class="data-grid-row grid-8-historico">
+                  <span>#01</span><span>04/11/2026 08:30</span><span><em class="badge-pill badge-success">ENTRADA</em></span><span><strong>Chapa de Aço 1020</strong></span><span>150 UN</span><span>Fornecedor: Aços Brasil Ltda</span><span>4102</span><span>NF 4512 - Compra mensal</span>
+                </li>
+              </ul>
+            </section>
+          </section>
+        </section>
+      </article>
+    </section>
+
+    <!-- 8. PLANOS E PREÇOS -->
+    <section class="section-block" id="precos">
+      <header class="section-head">
+        <span class="section-tag">Investimento</span>
+        <h2>Planos e Preços</h2>
+        <p>Escolha o plano ideal para o tamanho do seu almoxarifado.</p>
+      </header>
+
+      <ul class="row g-4 align-items-stretch list-unstyled mb-0">
+        <li class="col-lg-4">
+          <article class="price-card h-100">
+            <section>
+              <h3>Essencial</h3>
+              <p class="price-desc">Para pequenos almoxarifados e oficinas.</p>
+              <p class="price-value">R$ 89 <small>/mês</small></p>
+              <ul class="price-features list-unstyled">
+                <li><strong>✔</strong> Até 500 materiais cadastrados</li>
+                <li><strong>✔</strong> Até 3 setores industriais</li>
+                <li><strong>✔</strong> Controle de entradas e saídas</li>
+                <li><strong>✔</strong> Aviso de estoque mínimo</li>
+                <li><strong>✔</strong> Suporte por e-mail</li>
+              </ul>
+            </section>
+            <a href="#solicitar" class="btn btn-outline-navy w-100">Contratar Essencial</a>
+          </article>
+        </li>
+
+        <li class="col-lg-4">
+          <article class="price-card featured h-100">
+            <span class="popular-ribbon">Mais Escolhido</span>
+            <section>
+              <h3>Industrial Pro</h3>
+              <p class="price-desc">Controle completo para fábricas com vários setores.</p>
+              <p class="price-value">R$ 189 <small>/mês</small></p>
+              <ul class="price-features list-unstyled">
+                <li><strong>✔</strong> Materiais e prateleiras ilimitados</li>
+                <li><strong>✔</strong> Setores e fornecedores ilimitados</li>
+                <li><strong>✔</strong> Atualização automática e segura de saldo</li>
+                <li><strong>✔</strong> Relatórios financeiros rápidos</li>
+                <li><strong>✔</strong> Suporte prioritário por WhatsApp</li>
+              </ul>
+            </section>
+            <a href="#solicitar" class="btn btn-orange w-100">Solicitar Industrial Pro</a>
+          </article>
+        </li>
+
+        <li class="col-lg-4">
+          <article class="price-card h-100">
+            <section>
+              <h3>Enterprise 360°</h3>
+              <p class="price-desc">Para grandes indústrias com implantação completa.</p>
+              <p class="price-value">R$ 349 <small>/mês</small></p>
+              <ul class="price-features list-unstyled">
+                <li><strong>✔</strong> Organização completa de planilhas antigas</li>
+                <li><strong>✔</strong> Adaptação personalizada do sistema</li>
+                <li><strong>✔</strong> Treinamento presencial da equipe</li>
+                <li><strong>✔</strong> Acompanhamento dedicado</li>
+                <li><strong>✔</strong> Atendimento exclusivo</li>
+              </ul>
+            </section>
+            <a href="#solicitar" class="btn btn-navy w-100">Contratar Enterprise 360°</a>
+          </article>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 9. SOLICITAÇÃO DE SERVIÇOS & CONTATO -->
+    <section class="section-block" id="solicitar">
+      <header class="section-head">
+        <span class="section-tag">Atendimento</span>
+        <h2>Solicitação de Serviços &amp; Contato</h2>
+        <p>Preencha o formulário para pedir um orçamento ou falar com nossa equipe.</p>
+      </header>
+
+      <section class="row g-4">
+        <section class="col-lg-7">
+          <article class="surface-card h-100">
+            <h3 class="h5 fw-bold text-navy mb-3">Solicitar Serviço ou Orçamento</h3>
+            <form action="#contato" method="get" class="row g-3">
+              <p class="col-md-6 mb-0">
+                <label for="sol-nome" class="form-label corporate-label">Seu Nome Completo *</label>
+                <input type="text" class="form-control corporate-input" id="sol-nome" name="nome" placeholder="Ex.: Roberto Almeida" required />
+              </p>
+              <p class="col-md-6 mb-0">
+                <label for="sol-empresa" class="form-label corporate-label">Empresa *</label>
+                <input type="text" class="form-control corporate-input" id="sol-empresa" name="empresa" placeholder="Ex.: Metalúrgica Limeira" required />
+              </p>
+              <p class="col-md-6 mb-0">
+                <label for="sol-email" class="form-label corporate-label">E-mail *</label>
+                <input type="email" class="form-control corporate-input" id="sol-email" name="email" placeholder="roberto@empresa.com.br" required />
+              </p>
+              <p class="col-md-6 mb-0">
+                <label for="sol-tel" class="form-label corporate-label">Telefone / WhatsApp *</label>
+                <input type="tel" class="form-control corporate-input" id="sol-tel" name="telefone" placeholder="(19) 99999-0000" required />
+              </p>
+              <p class="col-md-6 mb-0">
+                <label for="sol-servico" class="form-label corporate-label">Plano ou Serviço *</label>
+                <select class="form-select corporate-input" id="sol-servico" name="servico" required>
+                  <option value="pro">Plano Industrial Pro (R$ 189/mês)</option>
+                  <option value="essencial">Plano Essencial (R$ 89/mês)</option>
+                  <option value="enterprise">Plano Enterprise 360° (R$ 349/mês)</option>
+                  <option value="organizacao">Organização de Estoque e Planilhas</option>
+                </select>
+              </p>
+              <p class="col-md-6 mb-0">
+                <label for="sol-porte" class="form-label corporate-label">Quantidade de Materiais</label>
+                <select class="form-select corporate-input" id="sol-porte" name="porte">
+                  <option value="ate500">Até 500 materiais</option>
+                  <option value="500a2000">De 500 a 2.000 materiais</option>
+                  <option value="mais2000">Acima de 2.000 materiais</option>
+                </select>
+              </p>
+              <p class="col-12 mb-0">
+                <label for="sol-msg" class="form-label corporate-label">Detalhes do Pedido *</label>
+                <textarea class="form-control corporate-input" id="sol-msg" name="mensagem" rows="3" placeholder="Conte o que sua empresa precisa..." required></textarea>
+              </p>
+              <p class="col-12 mb-0 mt-3">
+                <button type="submit" class="btn btn-orange w-100">Enviar Solicitação</button>
+              </p>
+            </form>
+          </article>
+        </section>
+
+        <aside class="col-lg-5" id="contato">
+          <ul class="list-unstyled d-flex flex-column gap-3 mb-0">
+            <li class="contact-item d-flex align-items-start gap-3">
+              <span class="contact-icon">TEL</span>
+              <section>
+                <h4>Telefone Comercial</h4>
+                <p class="mb-0"><strong>(19) 3441-3600</strong> • Ramal: 4100<br>Segunda a Sexta, das 07h30 às 18h00</p>
+              </section>
+            </li>
+            <li class="contact-item d-flex align-items-start gap-3">
+              <span class="contact-icon bg-orange">WPP</span>
+              <section>
+                <h4>WhatsApp</h4>
+                <p class="mb-0"><strong>(19) 99876-3600</strong><br>Atendimento rápido para clientes e orçamentos.</p>
+              </section>
+            </li>
+            <li class="contact-item d-flex align-items-start gap-3">
+              <span class="contact-icon">MAIL</span>
+              <section>
+                <h4>E-mail</h4>
+                <p class="mb-0"><strong>comercial@almoxarifado360.com.br</strong><br>suporte@almoxarifado360.com.br</p>
+              </section>
+            </li>
+            <li class="contact-item d-flex align-items-start gap-3">
+              <span class="contact-icon">LOC</span>
+              <section>
+                <h4>Endereço</h4>
+                <p class="mb-0"><strong>SENAI "Luiz Varga" — Limeira / SP</strong><br>Atendimento para indústrias de todo o Brasil</p>
+              </section>
+            </li>
+          </ul>
+        </aside>
+      </section>
+    </section>
+
+    <!-- 10. AVALIAÇÕES & DÚVIDAS FREQUENTES -->
+    <section class="section-block" id="feedback-faq">
+      <header class="section-head">
+        <span class="section-tag">Clientes &amp; Suporte</span>
+        <h2>Avaliações &amp; Perguntas Frequentes</h2>
+        <p>Veja a opinião de quem usa o sistema e tire suas principais dúvidas.</p>
+      </header>
+
+      <section class="row g-4">
+        <section class="col-lg-6">
+          <article class="surface-card h-100">
+            <h3 class="h5 fw-bold text-navy mb-3">Avaliações dos Clientes</h3>
+            <article class="review-item">
+              <header class="d-flex justify-content-between align-items-center mb-2 gap-2">
+                <p class="mb-0"><strong>Carlos Mendes</strong> • <small class="text-muted">Supervisor de Usinagem</small></p>
+                <span class="stars">★★★★★</span>
+              </header>
+              <p class="small text-body-custom mb-0">"Antes perdíamos horas procurando materiais em planilhas. Com o Almoxarifado 360°, o saldo bate 100% com a prateleira."</p>
+            </article>
+            <article class="review-item">
+              <header class="d-flex justify-content-between align-items-center mb-2 gap-2">
+                <p class="mb-0"><strong>Fernanda Alves</strong> • <small class="text-muted">Coord. de Manutenção</small></p>
+                <span class="stars">★★★★★</span>
+              </header>
+              <p class="small text-body-custom mb-0">"O aviso de estoque mínimo evitou que faltasse óleo na linha de produção. Sistema simples e muito rápido."</p>
+            </article>
+
+            <form class="mt-4 pt-3 border-top row g-3">
+              <h4 class="h6 fw-bold text-navy col-12 mb-0">Deixe sua Avaliação</h4>
+              <p class="col-md-6 mb-0">
+                <label for="fb-nome" class="form-label corporate-label">Seu Nome *</label>
+                <input type="text" class="form-control corporate-input" id="fb-nome" placeholder="Ex.: Ana Paula" required />
+              </p>
+              <p class="col-md-6 mb-0">
+                <label for="fb-nota" class="form-label corporate-label">Nota *</label>
+                <select class="form-select corporate-input" id="fb-nota" required>
+                  <option value="5">★★★★★ (Excelente)</option>
+                  <option value="4">★★★★☆ (Muito Bom)</option>
+                  <option value="3">★★★☆☆ (Bom)</option>
+                  <option value="4">★★☆☆☆ ()</option>
+                  <option value="3">★☆☆☆☆ (Ruim)</option>
+                </select>
+              </p>
+              <p class="col-12 mb-0">
+                <label for="fb-msg" class="form-label corporate-label">Comentário *</label>
+                <textarea class="form-control corporate-input" id="fb-msg" rows="2" placeholder="Escreva sua opinião..." required></textarea>
+              </p>
+              <p class="col-12 mb-0">
+                <button type="submit" class="btn btn-navy btn-sm">Enviar Avaliação</button>
+              </p>
+            </form>
+          </article>
+        </section>
+
+        <section class="col-lg-6">
+          <article class="surface-card h-100">
+            <h3 class="h5 fw-bold text-navy mb-3">Perguntas Frequentes</h3>
+            <section class="accordion corporate-accordion" id="faqAccordion">
+              <article class="accordion-item faq-item">
+                <h4 class="accordion-header">
+                  <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                    Quanto tempo leva para começar a usar o sistema?
+                  </button>
+                </h4>
+                <section id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                  <p class="accordion-body mb-0">Nos planos Essencial e Industrial Pro, o acesso é liberado em até 24 horas. No Enterprise 360°, organizamos suas planilhas em até 5 dias úteis.</p>
+                </section>
+              </article>
+
+              <article class="accordion-item faq-item">
+                <h4 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                    Como o sistema evita erros no estoque?
+                  </button>
+                </h4>
+                <section id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <p class="accordion-body mb-0">O sistema não permite retirar mais itens do que existem na prateleira e bloqueia a exclusão de materiais ou fornecedores que já têm histórico registrado.</p>
+                </section>
+              </article>
+
+              <article class="accordion-item faq-item">
+                <h4 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                    Posso mudar de plano depois?
+                  </button>
+                </h4>
+                <section id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <p class="accordion-body mb-0">Sim. Você pode trocar de plano a qualquer momento mantendo todos os seus cadastros e históricos salvos.</p>
+                </section>
+              </article>
+
+              <article class="accordion-item faq-item">
+                <h4 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                    Funciona no celular e no tablet?
+                  </button>
+                </h4>
+                <section id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <p class="accordion-body mb-0">Sim. A tela se adapta automaticamente a celulares, tablets e computadores, facilitando a conferência direto no galpão.</p>
+                </section>
+              </article>
+            </section>
+          </article>
+        </section>
+      </section>
+    </section>
+
+  </main>
+
+  <!-- 11. RODAPÉ -->
+  <footer>
+    <section class="container-xl footer-inner pb-4">
+      <section class="row g-4">
+        <article class="col-lg-4">
+          <h4>Almoxarifado 360°</h4>
+          <p>Sistema completo para controle de estoque, materiais, fornecedores e setores industriais.</p>
+        </article>
+        <nav class="col-6 col-lg-2">
+          <h4>Institucional</h4>
+          <ul class="list-unstyled">
+            <li><a href="#o-que-e">O que é Almoxarifado</a></li>
+            <li><a href="#quem-somos">Quem Somos</a></li>
+            <li><a href="#servicos">Serviços</a></li>
+            <li><a href="#precos">Preços</a></li>
+          </ul>
+        </nav>
+        <nav class="col-6 col-lg-3">
+          <h4>Operação</h4>
+          <ul class="list-unstyled">
+            <li><a href="#sistema">Painel do Almoxarifado</a></li>
+            <li><a href="#solicitar">Solicitar Serviço</a></li>
+            <li><a href="#feedback-faq">Perguntas Frequentes</a></li>
+            <li><a href="#contato">Contato</a></li>
+          </ul>
+        </nav>
+        <article class="col-lg-3">
+          <h4>Projeto</h4>
+          <ul class="list-unstyled">
+            <li>SENAI "Luiz Varga" — Limeira/SP</li>
+            <li>Banco de Dados MySQL</li>
+            <li>Equipe: Vinicius, Rebeca, Duda &amp; Samira</li>
+          </ul>
+        </article>
+      </section>
+    </section>
+    <section class="container-xl footer-bottom pt-3 d-flex justify-content-between flex-wrap gap-2">
+      <span>© 2026 Almoxarifado Industrial 360° — Todos os direitos reservados.</span>
+      <span>HTML5, Bootstrap 5 &amp; CSS3</span>
+    </section>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
