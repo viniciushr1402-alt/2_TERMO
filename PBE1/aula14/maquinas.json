@@ -1,5 +1,5 @@
 [
-  {
+  { 
     "id": 1,
     "nome": "Torno CNC",
     "setor": "Usinagem",
@@ -9,12 +9,18 @@
     "id": 2,
     "nome": "Fresadora",
     "setor": "Usinagem",
-    "status": "Em Manutenção"
+    "status": "Operacional"
   },
   {
     "id": 3,
     "nome": "Prensa 50T",
     "setor": "Estampagem Pesada",
-    "status": "Manutencao"
+    "status": "Em Manutencao"
+  },
+  {
+    "id": 5,
+    "nome": "Guilhotina Hidraulica",
+    "setor": "Corte",
+    "status": "Operacional"
   }
 ]
