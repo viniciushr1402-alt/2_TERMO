@@ -1,14 +1,20 @@
 [
-    {
-        "id": 1,
-        "nome": "Fresadora",
-        "setor": "Ferramentaria",
-        "status": "em manutencao"
-    },
-    {
-        "id": 2,
-        "nome": "Torno",
-        "setor": "Usinagem",
-        "status": "produzindo"
-    }
+  {
+    "id": 1,
+    "nome": "Torno CNC",
+    "setor": "Usinagem",
+    "status": "Operacional"
+  },
+  {
+    "id": 2,
+    "nome": "Fresadora",
+    "setor": "Usinagem",
+    "status": "Em Manutenção"
+  },
+  {
+    "id": 3,
+    "nome": "Prensa 50T",
+    "setor": "Estampagem Pesada",
+    "status": "Manutencao"
+  }
 ]

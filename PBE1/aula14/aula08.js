@@ -36,7 +36,4 @@ console.log("Teste - Remover Maquina");
 removerMaquina(5); //Remove a maquina 5
 removerMaquina(999); //Tenta remover um ID inexistente
 
-// Remove um item a partir do índice encontrado
-const [maquinaRemovida] = MAQUINAS.SPLICE(INDICE,1);
-
 // Obs: Se bater duvida dos comandos basicos de ler ou salvar arquivo, da uma olhada la no aula01

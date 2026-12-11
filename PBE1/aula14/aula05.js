@@ -4,7 +4,7 @@ const path = require('node:path');
 
 const lista = path.join(__dirname, 'maquinas.json');
 
-function carregarDados() {
+function carregaDados() {
     if (!fs.existsSync(lista)) {
         return[];
     }
@@ -13,17 +13,15 @@ function carregarDados() {
         return[];
     }
     return JSON.parse(texto);
-
-    function salvarMaquinas(maquinas) {
-        // Transforma o array em texto JSON organizado e grava no arquivo
-        fs.writeFileSync(lista, JSON.stringify(maquinas, null, 2), 'utf-8');
-    }
 }
 
-const {carregarDados} = require("./aula01");
+function salvarMaquinas(maquinas) {
+    // Transforma o array em texto JSON organizado e grava no arquivo
+    fs.writeFileSync(lista, JSON.stringify(maquinas, null, 2), 'utf-8');
+}
 
 function adicionarMaquinaComValidacao(novaMaquina) {
-    const maquinas = carregarDados();
+    const maquinas = carregaDados();
 
     // O some checa o array todo e devolve true se achar algum id igual
     const idJaExiste = maquinas.some((m) => m.id === novaMaquina.id);
