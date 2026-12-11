@@ -9,3 +9,6 @@ const sensores = [
 fs.writeFileSync('sensores.json', JSON.stringify(sensores, null, 5));
 
 console.log("Arquivo monitoramento criado com sucesso");
+
+
+https://github.com/viniciushr1402-alt/2_TERMO/tree/5ea79edb7ae5d8f2c942f268f2ef51170524505b/PBE1
