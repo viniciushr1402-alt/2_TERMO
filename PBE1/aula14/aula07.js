@@ -14,21 +14,21 @@ function salvarMaquinas(maquinas) {
     fs.writeFileSync(lista, JSON.stringify(maquinas, null, 2), 'utf-8');
 }
 
-// Ativar a trava de segurança do ID
 function atualizarMaquina(id, dadosAtualizados) {
     const maquinas = carregarDados();
+    // O findIndex acha a posicao exata da maquina na lista (devolve -1 se nao achar)
     const indice = maquinas.findIndex((m) => m.id === id);
 
     if (indice === -1) {
         console.warn(`[AVISO] Maquina com ID ${id} nao foi encontrada.`);
         return false;
     }
-    //Trava
+    // O in checa se mandaram um id novo; se for diferente, o delete arranca ele pra travar
     if('id' in dadosAtualizados && dadosAtualizados.id !== id) {
         console.warn("[SEGURANCA] Tentativa de alterar o ID bloqueada. O ID original foi mantido.");
         delete dadosAtualizados.id;
     }
-    // Mesclar dados atualizados com antigos
+    // Os tres pontos ... espalham os dados antigos e sobrescrevem so com o que veio de novo
     maquinas[indice] = {
         ...maquinas[indice],
         ...dadosAtualizados
@@ -43,3 +43,5 @@ atualizarMaquina(3, {
     status: "Manutencao",
     id: 888
 });
+
+// Obs: Se bater duvida dos comandos basicos de ler ou salvar arquivo, da uma olhada la no aula01

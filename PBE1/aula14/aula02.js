@@ -1,11 +1,14 @@
-const busca = require('./aula01')
+// Puxa a funcao que ta la dentro do arquivo aula01
+const { carregaDados } = require('./aula01');
 
 function buscarPorId(maquinas, id) {
+    // O .find procura no array o primeiro item que bater com o id
     const encontrada = maquinas.find((m) => m.id === id);
+    // Se nao achar nada devolve null em vez de undefined
     return encontrada ?? null;
 }
 
-const lista = carregarDados();
+const lista = carregaDados();
 
 const busca1 = buscarPorId(lista, 2);
 console.log("Busca ID 2:", busca1 ? busca1.nome : "Maquina nao encontrada.");
@@ -13,5 +16,4 @@ console.log("Busca ID 2:", busca1 ? busca1.nome : "Maquina nao encontrada.");
 const busca2 = buscarPorId(lista, 99);
 console.log("Busca ID 99:", busca2 ? busca2.nome : "Maquina nao encontrada.");
 
-
-// *(Nota: Para que este ficheiro `aula2.js` funcione sem erros ao executar `carregarDados()`, certifica-te de que a função `carregarDados` está definida ou importada no topo deste ficheiro, e que devolve uma lista/array válido mesmo quando o ficheiro `maquinas.json` existe.)*
+//   Obs: Se bater aquela duvida do que algum comando faz nos proximos arquivos, e so voltar aqui no aula01 pra relembrar!
